@@ -37,7 +37,7 @@ def extract_frame(video_path, frame_number=0):
         "0:v:0",
     ]
     if frame_number:
-        command += ["-vf", f"select=eq(n\,{frame_number})", "-vsync", "0"]
+        command += ["-vf", rf"select=eq(n\,{frame_number})", "-vsync", "0"]
     command += [
         "-frames:v",
         "1",
