@@ -36,8 +36,11 @@ Select the source directory to process. By default results are written to a
 - Enter a positive integer in **Divisible by** to make both crop dimensions a
   multiple of that value. Leave it blank to disable the constraint.
 - The control bar shows the size of the currently selected crop area as
-  `Crop: <width> × <height> px`, in source-image pixels (before any optional
-  resize-down). It updates while you drag, scroll, or change crop options.
+  `Crop: <width> × <height> px | <megapixels> MP | √px: <root>`, where the
+  megapixel count (two decimal places) is `width × height` in millions of
+  pixels and `√px` is the square root of the total pixel count. The
+  dimensions are in source-image pixels (before any optional resize-down).
+  It updates while you drag, scroll, or change crop options.
 - Select **Multi-crop** to create several crops from one image (or video).
   While it is selected, **Crop**/space does not advance to the next file —
   press **Next** when you are done with it. Each crop is saved with an
