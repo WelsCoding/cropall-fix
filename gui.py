@@ -28,6 +28,7 @@
 #       run "pip install Pillow"
 #       or on linux install python-pillow and python-pillow-tk http://stackoverflow.com/questions/10630736/no-module-named-image-tk
 
+import math
 import os
 import logging
 from io import BytesIO
@@ -91,7 +92,9 @@ class App(ThemedTk):
             + "  Lock ratio     - constrain the selection to the chosen ratio\n"
             + "  Multi-crop     - save numbered crops (name_1, name_2, ...) of\n"
             + "                   one file; press Next when you are done\n"
-            + "  Crop: W x H    - pixel size of the current crop selection\n"
+            + "  Crop: W x H    - pixel size of the current crop selection,\n"
+            + "                   with megapixels (MP) and the square root of the\n"
+            + "                   total pixel count (√px)\n"
         )
 
         self.grid_rowconfigure(0, weight=1)
@@ -468,7 +471,15 @@ class App(ThemedTk):
         if crop_box is None:
             crop_box = self.image_crop_box()
         width, height = (int(value) for value in crop_box.size)
-        self.crop_size_label.configure(text=f"Crop: {width} × {height} px")
+        total_pixels = width * height
+        megapixels = total_pixels / 1_000_000
+        root_pixels = math.sqrt(total_pixels)
+        self.crop_size_label.configure(
+            text=(
+                f"Crop: {width} × {height} px | {megapixels:.2f} MP "
+                f"| √px: {root_pixels:.2f}"
+            )
+        )
 
     def previous(self, event=None):
         self.current -= 1
